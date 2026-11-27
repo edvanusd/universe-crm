@@ -5,11 +5,43 @@ CRM berbahasa Indonesia berdasarkan PRD CRM Universe (implementasi Odoo). Halama
 - **Tanpa `config.js` terisi**, aplikasi berjalan sebagai **demo**: data contoh disimpan di browser dan kembali seperti semula saat halaman dimuat ulang.
 - **Dengan `config.js` terisi**, aplikasi menyimpan semua data ke Supabase. Data bisa dipakai bersama oleh seluruh tim, dan perubahan dari pengguna lain langsung muncul.
 
+## Tampilan
+
+Desain kaca hangat dengan latar gradasi bergerak (Three.js), tab berbentuk pil di atas, bilah ikon hitam di kiri (di HP pindah ke bawah), dan kartu peluang berwarna yang mengikuti tahap pipeline: kuning (P0–P1) → hijau (P2–P3) → merah (P4–P5) → hitam (P6–P7).
+
+Animasi:
+
+- Perpindahan halaman memakai blur dan fade.
+- Kartu peluang membesar menjadi jendela detail, lalu kembali ke tempatnya saat ditutup.
+- Kartu kanban bisa diseret: ikut miring mengikuti gerakan, dan kartu lain bergeser dengan halus. Di HP, tekan lama untuk menyeret.
+- Grafik digambar dari kiri ke kanan, batang tumbuh dari bawah, dan angka menghitung naik.
+- Dokumen terbuka seperti kertas dengan stempel status.
+- Tema terang/gelap mengikuti perangkat, dan bisa diganti dari ikon bulan.
+- Kalau perangkat meminta gerakan dikurangi, semua animasi dimatikan.
+
+Pintasan:
+
+- **Ctrl/⌘ K**: cari pelanggan, peluang, dokumen dan leads.
+- **Ctrl/⌘ S**: simpan form.
+- **Esc**: tutup jendela.
+
 ## Fitur
 
-- **Dasbor**: kubus 3D Universe, tim sales, expected revenue per tim, revenue per tahap, KPI dari PRD (Leads, % Opportunities, Expected/Prorated Revenue, Days to Assign/Opportunity/Close), statistik mingguan/bulanan, daftar "Perlu tindakan", pipeline 3D P0–P7, agenda mingguan, peluang teratas, dan aktivitas.
+- **Ringkasan**:
+  - Grafik pendapatan 6/12 bulan dengan garis rata-rata dan tooltip.
+  - Peluang panas.
+  - Kuota tim (P4–P7) dan komposisi tahap.
+  - Kecepatan & konversi (KPI dari PRD).
+- **Pipeline (P0–P7)**: tiga tampilan.
+  - Board (kanban, seret untuk pindah tahap).
+  - Daftar.
+  - 3D (Three.js).
+
+  Bisa difilter per salesperson dan prioritas.
 - **Leads**: buat lead lalu konversi menjadi peluang di P0.
-- **Peluang (P0–P7)**: kanban dengan drag and drop, tersambung ke pipeline 3D.
+- **Pelanggan**:
+  - Kartu atau tabel.
+  - Halaman informasi pelanggan dengan skor, pembelian 12 bulan, dan riwayat interaksi.
 - **Quotation & Sales Order**:
   - Alur status: Quotation → Quotation Sent → Giro Receipt → Giro OK / Giro Reject → Pro Forma INV Sent → Sales Order → BAST.
   - Pembayaran TOP wajib lewat Giro; Transfer hanya untuk CBD/COD.
@@ -17,8 +49,12 @@ CRM berbahasa Indonesia berdasarkan PRD CRM Universe (implementasi Odoo). Halama
   - Nomor `SO/YYYY/MM/XXXX` direset tiap bulan.
   - Sales Order terkunci setelah disubmit; tab BAST terbuka setelah pengiriman selesai.
   - Pratinjau cetak Quotation, Pro Forma Invoice dan BAST.
-- **Pelanggan / Produk**: data master; pricing rules pelanggan otomatis masuk ke baris order.
-- **Laporan CRM**: analisis peluang per tahap, salesperson, tim, medium, source atau prioritas.
+- **Produk**: data master. Pricing rules pelanggan otomatis masuk ke baris order.
+- **Laporan**:
+  - Pendapatan per Sales Team.
+  - Sumber leads.
+  - Pelanggan baru per bulan.
+  - Analisis peluang per tahap, salesperson, tim, medium, source atau prioritas.
 - **Karyawan** (Manager/Admin): tambah akun, ubah peran, aktif/nonaktifkan, ganti password.
 
 ## Backend (Supabase)
@@ -40,13 +76,18 @@ Semua aturan penting dijaga di database, bukan hanya di tampilan:
 File di folder `supabase/`:
 
 - `schema.sql`: tabel, aturan, keamanan dan realtime. Aman dijalankan ulang.
-- `seed.sql`: data contoh (8 pelanggan, 10 produk, 8 leads, 18 peluang, 8 quotation/SO). Opsional.
+- `seed.sql`: data contoh untuk database kosong. Opsional. Isinya:
+  - 8 pelanggan, 10 produk, 8 leads dan 18 peluang.
+  - 50 dokumen, termasuk riwayat penjualan 12 bulan.
+- `seed-riwayat.sql`: riwayat penjualan 12 bulan saja (42 dokumen BAST) supaya grafik terisi. Opsional.
+  - Pakai file ini kalau data contoh versi sebelumnya sudah pernah dimasukkan.
+  - Aman dijalankan ulang.
 - `employees.sql`: akun karyawan awal.
 
 ## Cara memasang
 
 1. **Buat proyek** di [supabase.com](https://supabase.com/dashboard). Pilih region Southeast Asia (Singapore).
-2. **Jalankan SQL**: buka **SQL Editor → New query**, tempel isi `supabase/schema.sql`, lalu klik **Run**. Lakukan hal yang sama untuk `supabase/seed.sql` (kalau mau data contoh) dan `supabase/employees.sql`. Minimal harus ada satu akun **Manager** atau **Admin**.
+2. **Jalankan SQL**: buka **SQL Editor → New query**, tempel isi `supabase/schema.sql`, lalu klik **Run**. Lakukan hal yang sama untuk `supabase/seed.sql` (kalau mau data contoh) dan `supabase/employees.sql`. Kalau data contoh versi lama sudah pernah dijalankan, cukup jalankan `supabase/seed-riwayat.sql` untuk mengisi grafik. Minimal harus ada satu akun **Manager** atau **Admin**.
 3. **Matikan pendaftaran publik**: buka **Authentication → Sign In / Providers**, lalu matikan **Allow new users to sign up**. Akun cukup dibuat dari halaman Karyawan.
 4. **Isi `config.js`** dengan **Project URL** dan **publishable/anon key** dari **Project Settings → API**. Commit ke branch `main`, dan GitHub Pages akan memperbarui situs dalam 1–2 menit.
 
@@ -61,14 +102,14 @@ Publishable/anon key memang dirancang untuk dipasang di website. Jangan pernah m
 
 ## Mengelola karyawan
 
-- **Dari aplikasi**: login sebagai Manager/Admin, buka menu **Karyawan** (ikon kartu nama di sidebar), lalu klik **Karyawan baru**.
+- **Dari aplikasi**: login sebagai Manager/Admin, buka tab **Karyawan**, lalu klik **Karyawan baru**.
 - **Dari SQL Editor**:
 
   ```sql
   select public.create_employee('rina', 'Rina Kartika', 'Sales', 'rina@universedigital.id', 'PasswordAwal123');
   ```
 
-- Setiap karyawan bisa mengganti password sendiri lewat ikon kunci di sidebar.
+- Setiap karyawan bisa mengganti password sendiri lewat ikon kunci di bilah kiri atau menu nama di kanan atas.
 - Karyawan yang dinonaktifkan tidak bisa login dan tidak bisa melihat data.
 
 ## Menghapus data contoh
