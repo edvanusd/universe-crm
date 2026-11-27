@@ -57,6 +57,22 @@ Pintasan:
   - Analisis peluang per tahap, salesperson, tim, medium, source atau prioritas.
 - **Karyawan** (Manager/Admin): tambah akun, ubah peran, aktif/nonaktifkan, ganti password.
 
+## Aplikasi Android
+
+- **Unduh**: [UniverseCRM.apk](https://edvanusd.github.io/universe-crm/download/UniverseCRM.apk) (sekitar 170 KB, Android 7.0 ke atas). Link ini juga muncul di halaman login kalau dibuka dari HP Android.
+- **Cara memasang**:
+  1. Buka link di HP, lalu unduh file-nya.
+  2. Buka file yang sudah diunduh. Kalau diminta, izinkan browser memasang aplikasi dari sumber tidak dikenal.
+  3. Ketuk **Instal**.
+- Aplikasi ini membuka situs CRM di dalam aplikasi. Setiap perubahan di situs langsung ikut, tanpa perlu memasang APK baru.
+- Tombol kembali di HP menutup menu, jendela dan form terlebih dahulu.
+- **Cetak / PDF** di pratinjau dokumen membuka menu cetak Android, termasuk **Simpan sebagai PDF**.
+- **Membangun ulang APK** (folder `android/`):
+  - Butuh JDK 17+ dan Android SDK.
+  - Butuh file `android/keystore.properties` yang menunjuk ke kunci tanda tangan. Kunci ini sengaja tidak disimpan di repo.
+  - Jalankan `./gradlew assembleRelease`.
+  - Pakai kunci yang sama untuk setiap versi, supaya aplikasi bisa diperbarui tanpa dihapus dulu.
+
 ## Backend (Supabase)
 
 Semua aturan penting dijaga di database, bukan hanya di tampilan:

@@ -828,6 +828,12 @@ table.lines .m{color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:r
 .lf input{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line-2);border-radius:16px;padding:0 16px;background:var(--glass-2);outline:none}
 .lf input:focus{border-color:var(--ink-3);box-shadow:0 0 0 3px var(--accent-soft)}
 .login-err{color:var(--bad);font-size:13px;font-weight:600;line-height:1.45;min-height:20px}
+.app-dl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--inset);color:var(--ink);text-decoration:none}
+.app-dl[hidden]{display:none}
+.app-dl b{display:block;font-size:13.5px;font-weight:600}
+.app-dl small{display:block;font-size:12px;color:var(--ink-3)}
+.app-dl .ad-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--solid);color:var(--on-solid);flex:none}
+.app-dl .ad-ic .ic{width:18px;height:18px}
 .demo-acc{border-radius:18px;padding:12px 14px;background:var(--inset);font-size:12px;color:var(--ink-2)}
 .demo-acc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .demo-acc li{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -911,6 +917,17 @@ table.lines .m{color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:r
   .stamp{position:relative;left:auto;bottom:auto;display:inline-block;margin:14px 0 4px 6px;font-size:18px}
 }
 @media (hover:none){.lift:hover,.deal:hover,.ftile:hover{transform:none;box-shadow:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#FFFFFF!important}
+  body:has(#modalRoot .paper)>*:not(#modalRoot){display:none!important}
+  #modalRoot .modal-back{position:static;display:block;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #modalRoot .modal{width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+  #modalRoot .modal-h,#modalRoot .paper-note{display:none}
+  #modalRoot .modal-b{padding:0}
+  #modalRoot .paper-scroll{overflow:visible;background:none;padding:0;border-radius:0}
+  #modalRoot .paper{width:auto;padding:0;box-shadow:none}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
@@ -958,6 +975,7 @@ table.lines .m{color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:r
       <p class="login-err" id="lgErr" role="alert"></p>
       <button class="btn btn-primary" style="height:46px" type="submit">Masuk</button>
     </form>
+    <a class="app-dl" id="appDl" href="download/UniverseCRM.apk" download hidden><span class="ad-ic" aria-hidden="true"></span><span><b>Pakai aplikasi Android</b><small>Unduh Universe CRM untuk HP (APK, 170 KB)</small></span></a>
     <div class="demo-acc">
       <b>Akun demo</b> · password <code>universe2026</code>
       <ul id="demoAcc"></ul>
@@ -1058,6 +1076,7 @@ Object.assign(IC,{
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
  arrowUR:'<path d="M7 17L17 7M9 7h8v8"/>',
+ download:'<path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/>',
 });
 const icon=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 
@@ -2468,7 +2487,8 @@ function printDoc(kind){
     <p class="terms">${pf?(o.paymentType==='TOP'&&o.giro?`Pembayaran dengan giro ${esc(o.giro.no)} (${esc(o.giro.bank)}), jatuh tempo ${fmtDate(o.giro.due)}.`:'Barang dikirim setelah pembayaran sesuai tipe pembayaran di atas diterima.'):`Harga berlaku sampai ${fmtDate(o.expiration)}. Pengiriman ${o.serviceType==='Express'?'Express, SLA 2 hari':'Normal, SLA 3 hari'} setelah pembayaran sesuai tipe ${esc(o.paymentType)}.`}</p>
     <div class="sign"><div>Hormat kami,<div class="sp"></div><b>${esc(o.salesperson)}</b></div><div>Disetujui pelanggan,<div class="sp"></div><b>${esc(c.contact||'')}</b></div></div>`;
   }
-  modal(`<div class="modal-h"><h3>Pratinjau cetak · ${kind==='bast'?'BAST':kind==='proforma'?'Pro Forma Invoice':'Quotation'}</h3><button class="icon-btn" data-act="mClose" aria-label="Tutup">${icon('x')}</button></div>
+  const kl=kind==='bast'?'BAST':kind==='proforma'?'Pro Forma Invoice':'Quotation';
+  modal(`<div class="modal-h"><h3>Pratinjau cetak · ${kl}</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-primary btn-sm" data-act="printPaper" data-k="${esc(kl+' '+(o.number||'').replace(/\//g,'-'))}">${icon('print')}Cetak / PDF</button><button class="icon-btn" data-act="mClose" aria-label="Tutup">${icon('x')}</button></div></div>
     <div class="modal-b"><p class="paper-note">Tata letak contoh. Desain final mengikuti format dari Universe.</p><div class="paper-scroll"><div class="paper">${head}${body}</div></div></div>`,true);
 }
 
@@ -2779,6 +2799,7 @@ function showLogin(){
   $('#app').hidden=true;$('#login').hidden=false;
   $('#demoAcc').innerHTML=USERS.map(u=>`<li><span><code>${u.u}</code> · ${esc(u.name)} (${u.role})${u.active?'':' · <span style="color:var(--bad)">nonaktif</span>'}</span><button class="btn btn-sm" type="button" data-fill="${u.u}">Isi</button></li>`).join('');
   $('.demo-acc').hidden=CLOUD;
+  const dl=$('#appDl');dl.hidden=!(/Android/i.test(navigator.userAgent)&&!window.UniverseAndroid);dl.querySelector('.ad-ic').innerHTML=icon('download');
   $('#lgUser').value='';$('#lgPass').value='';$('#lgErr').textContent='';
   if(!LOGO)LOGO=new CubeScene({dist:14,amp:.45});LOGO.mount($('#loginArt'));
   P3D&&P3D.unmount();closeLayer(true);closeMenu();
@@ -2964,6 +2985,7 @@ function closeMenu(){if(MENU){MENU.m.remove();MENU.anchor.setAttribute('aria-exp
 
 /* ---------- actions for the new views ---------- */
 Object.assign(ACT,{
+  printPaper:el=>{const n=el.dataset.k||'Universe CRM';try{if(window.UniverseAndroid&&UniverseAndroid.print){UniverseAndroid.print(n);return}}catch(e){}const t=document.title;document.title=n;window.print();document.title=t},
   closeLayer:()=>closeLayer(),
   qvClose:()=>closeDeal(),
   qvNext:()=>{if(!QV)return;const o=oppById(QV.id);if(!o||o.stage>=7)return;moveOpp(o.id,o.stage+1);S.flashOpp=null;render();refreshQV()},
@@ -3125,7 +3147,19 @@ async function enterCloud(uid){
 let P3D=null;
 function p3d(){if(!P3D){P3D=new Pipeline3D();P3D.onOpen=id=>openDeal(id,null)}return P3D}
 const BG=new BgScene($('#bg'));
-const themeChanged=()=>{P3D&&P3D.applyTheme();BG.applyTheme();if(navBuilt)renderShell()};
+const nativeTheme=()=>{try{window.UniverseAndroid&&UniverseAndroid.setTheme(isDark()?'dark':'light')}catch(e){}};
+const themeChanged=()=>{P3D&&P3D.applyTheme();BG.applyTheme();if(navBuilt)renderShell();nativeTheme()};
+nativeTheme();
+/* Android app: the hardware back button closes the top layer first, then steps back through the app */
+window.__androidBack=()=>{
+  if(MENU){closeMenu();return true}
+  if($('#modalRoot').innerHTML){closeModal();return true}
+  if(layer().innerHTML){closeLayer();return true}
+  if(!$('#login').hidden||$('#app').hidden)return false;
+  if(S.form){ACT.formBack();return true}
+  if(S.view!=='dashboard'){go(S.view==='customer'?'customers':'dashboard');return true}
+  return false;
+};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChanged);
 new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(CLOUD){
