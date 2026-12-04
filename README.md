@@ -7,17 +7,24 @@ CRM berbahasa Indonesia berdasarkan PRD CRM Universe (implementasi Odoo). Halama
 
 ## Tampilan
 
-Desain kaca hangat dengan latar gradasi bergerak (Three.js), tab berbentuk pil di atas, bilah ikon hitam di kiri (di HP pindah ke bawah), dan kartu peluang berwarna yang mengikuti tahap pipeline: kuning (P0–P1) → hijau (P2–P3) → merah (P4–P5) → hitam (P6–P7).
+- **Gaya umum**: abu-abu bersih dengan satu "jendela" membulat, navigasi pil hitam di header, dan kartu putih.
+- **Kartu biru tua**: menampung visual utama.
+- **Warna penanda**: oranye, merah dan ungu menandai prioritas.
 
-Animasi:
+Visual dan animasi:
 
-- Perpindahan halaman memakai blur dan fade.
-- Kartu peluang membesar menjadi jendela detail, lalu kembali ke tempatnya saat ditutup.
-- Kartu kanban bisa diseret: ikut miring mengikuti gerakan, dan kartu lain bergeser dengan halus. Di HP, tekan lama untuk menyeret.
-- Grafik digambar dari kiri ke kanan, batang tumbuh dari bawah, dan angka menghitung naik.
-- Dokumen terbuka seperti kertas dengan stempel status.
-- Tema terang/gelap mengikuti perangkat, dan bisa diganti dari ikon bulan.
-- Kalau perangkat meminta gerakan dikurangi, semua animasi dimatikan.
+- **Ringkasan**:
+  - Orbit 3D (Three.js): akun di tengah, dikelilingi peluang P4–P7, P0–P3, leads, dan dokumen. Titik merah/oranye menandai prioritas tinggi.
+  - Arahkan kursor ke titik untuk melihat detail, atau klik untuk membukanya.
+  - Di sebelahnya ada daftar **Menunggu Anda**, grafik **Aktivitas 8 hari**, dan **Kesehatan dokumen**.
+- **Pipeline**: garis waktu **Pantauan closing** di canvas. Peluang jatuh ke baris prioritasnya, dan yang Very High berdenyut.
+- **Pelanggan & Laporan**: **matriks 3D probabilitas × nilai**. Balok naik saat halaman dibuka, dan peluang terbesar ditandai A, B, C.
+- **Animasi lain**:
+  - Perpindahan halaman dengan blur.
+  - Kartu peluang membesar jadi jendela detail.
+  - Kanban bisa diseret.
+  - Angka menghitung naik.
+- **Tema dan gerakan**: tema terang/gelap mengikuti perangkat. Kalau perangkat meminta gerakan dikurangi, semua animasi dimatikan.
 
 Pintasan:
 
