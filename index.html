@@ -17,13 +17,13 @@
   --glass:#FFFFFF; --glass-2:#FFFFFF; --glass-line:#E6E8ED;
   --inset:rgba(14,18,32,.035); --inset-2:rgba(14,18,32,.06);
   --line:rgba(14,18,32,.08); --line-2:rgba(14,18,32,.15);
-  --ink:#0E1220; --ink-2:#4A5163; --ink-3:#8A90A0;
+  --ink:#0E1220; --ink-2:#454C5E; --ink-3:#6E7486;
   --solid:#0E1220; --solid-hover:#262D40; --on-solid:#FFFFFF;
   --rail:#0E1220; --rail-ink:#9AA1B2;
   --nav:#0E1220; --nav-ink:#C4C9D4; --nav-pill:#FFFFFF; --nav-pill-ink:#0E1220;
   --night:#0B1120; --night-2:#141C2E; --night-line:rgba(255,255,255,.08); --night-ink:#F2F4F9; --night-ink-2:#A1A9BA; --night-ink-3:#677085;
   --orange:#F27A2E; --red:#E5484D; --violet:#6B5CF6; --amber:#F5A524;
-  --d-yellow:#FFFFFF; --d-yellow-ink:#0E1220; --d-green:#FFFFFF; --d-red:#141C2E; --d-black:#0B1120; --d-white:#FFFFFF;
+  --d-yellow:#FFFFFF; --d-yellow-ink:#0E1220; --d-green:#26304A; --d-red:#141C2E; --d-black:#0B1120; --d-white:#FFFFFF;
   --accent:#6B5CF6; --accent-soft:rgba(107,92,246,.16); --gold:#F5A524;
   --badge-g:#E7F6EE; --badge-g-ink:#17784A; --badge-y:#FFF0E3; --badge-y-ink:#B4530F;
   --good:#17894F; --good-soft:rgba(23,137,79,.11); --warn:#B4600F; --warn-soft:rgba(245,165,36,.17); --bad:#D33A40; --bad-soft:rgba(229,72,77,.11); --info:#5B4DE0; --info-soft:rgba(107,92,246,.11);
@@ -1009,8 +1009,8 @@ body{font-size:13.5px;letter-spacing:-.005em}
 .deal.c-green .st::before{background:var(--orange)}
 .deal.c-red .st::before{background:var(--red)}
 .deal.c-black .st::before{background:var(--violet)}
-.deal .hot{color:var(--red)}
-.deal.c-red .hot,.deal.c-black .hot{color:#FF8A8D}
+.deal.c-yellow .hot,.deal.c-green .hot{color:var(--bad);background:var(--bad-soft)}
+.deal.c-red .hot,.deal.c-black .hot{color:#FFB0B2;background:rgba(255,255,255,.12)}
 .kcol{background:var(--inset);border:1px solid transparent;box-shadow:none}
 .kcol.drop{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
 .qv{background:var(--night)}
@@ -1173,7 +1173,7 @@ body{font-size:13.5px;letter-spacing:-.005em}
 .heat-cv .hax{position:absolute;left:0;top:0;font-size:10.5px;color:var(--night-ink-3);white-space:nowrap;pointer-events:none;will-change:transform}
 .heat-cv .hmk{position:absolute;left:0;top:0;z-index:2;display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;font-size:11px;font-weight:700;color:#0E1220;background:#FFFFFF;box-shadow:0 0 0 3px rgba(11,17,32,.45),0 8px 16px -6px rgba(0,0,0,.6);cursor:pointer;opacity:0;transition:opacity .5s ease;will-change:transform}
 .heat-cv .hmk.on{opacity:1}
-.heat-cv .hmk.o{background:var(--orange);color:#FFFFFF}
+.heat-cv .hmk.o{background:var(--orange);color:#0E1220}
 .heat-cv .hmk.v{background:var(--violet);color:#FFFFFF}
 .heat-txt{padding:22px 24px;display:flex;flex-direction:column;border-left:1px solid var(--night-line)}
 .heat-txt h3{font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.25;margin-top:16px}
@@ -1181,7 +1181,7 @@ body{font-size:13.5px;letter-spacing:-.005em}
 .heat-txt li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--night-line);cursor:pointer}
 .heat-txt li:hover b{text-decoration:underline;text-underline-offset:2px}
 .heat-txt li i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#FFFFFF;color:#0E1220;font-style:normal;font-size:10.5px;font-weight:700;flex:none;margin-top:1px}
-.heat-txt li i.o{background:var(--orange);color:#FFFFFF}
+.heat-txt li i.o{background:var(--orange);color:#0E1220}
 .heat-txt li i.v{background:var(--violet);color:#FFFFFF}
 .heat-txt li b{display:block;font-size:13.5px;font-weight:600}
 .heat-txt li small{display:block;font-size:12px;color:var(--night-ink-2);margin-top:2px}
